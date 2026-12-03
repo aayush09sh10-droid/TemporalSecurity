@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: soc-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: [api:3000]
+  - job_name: soc-ingestion
+    metrics_path: /metrics
+    static_configs:
+      - targets: [ingestion:9102]
+  - job_name: soc-processor
+    metrics_path: /metrics
+    static_configs:
+      - targets: [processor:9101]
+  - job_name: soc-analysis
+    metrics_path: /metrics
+    static_configs:
+      - targets: [analysis:3002]

@@ -17,6 +17,7 @@ model Incident {
   source           String?
   target           String?
   description      String?
+  analystNotes     String?
   mitreTechniques  String[]
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
@@ -40,6 +41,12 @@ model Alert {
   incident         Incident? @relation(fields: [incidentId], references: [id])
 
   createdAt        DateTime @default(now())
+}
+
+model IngestionCursor {
+  id        String   @id
+  watermark DateTime
+  updatedAt DateTime @updatedAt
 }
 
 model Asset {

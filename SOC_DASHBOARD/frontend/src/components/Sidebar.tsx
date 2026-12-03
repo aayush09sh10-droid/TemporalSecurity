@@ -1,4 +1,3 @@
-import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { Shield, LayoutDashboard, AlertOctagon, Activity, Server, Target, Brain, Settings } from 'lucide-react';
 import clsx from 'clsx';

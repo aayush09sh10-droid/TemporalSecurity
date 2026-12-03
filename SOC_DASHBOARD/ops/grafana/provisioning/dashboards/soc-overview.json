@@ -1,0 +1,16 @@
+{
+  "uid": "soc-operations",
+  "title": "SOC Service Operations",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    { "id": 1, "title": "Alerts processed / sec", "type": "timeseries", "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 }, "targets": [{ "expr": "rate(soc_alerts_processed_total[5m])", "legendFormat": "processed", "refId": "A" }], "datasource": { "type": "prometheus", "uid": "soc-prometheus" } },
+    { "id": 2, "title": "Persisted alerts", "type": "stat", "gridPos": { "x": 12, "y": 0, "w": 6, "h": 8 }, "targets": [{ "expr": "soc_alerts_total", "refId": "A" }], "datasource": { "type": "prometheus", "uid": "soc-prometheus" } },
+    { "id": 3, "title": "Persisted incidents", "type": "stat", "gridPos": { "x": 18, "y": 0, "w": 6, "h": 8 }, "targets": [{ "expr": "soc_incidents_total", "refId": "A" }], "datasource": { "type": "prometheus", "uid": "soc-prometheus" } },
+    { "id": 4, "title": "Processing failures", "type": "timeseries", "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 }, "targets": [{ "expr": "increase(soc_alert_processing_failures_total[5m])", "legendFormat": "processor failures", "refId": "A" }, { "expr": "increase(soc_ingestion_poll_failures_total[5m])", "legendFormat": "ingestion failures", "refId": "B" }], "datasource": { "type": "prometheus", "uid": "soc-prometheus" } },
+    { "id": 5, "title": "API uptime", "type": "stat", "gridPos": { "x": 12, "y": 8, "w": 6, "h": 8 }, "targets": [{ "expr": "soc_api_uptime_seconds", "refId": "A" }], "datasource": { "type": "prometheus", "uid": "soc-prometheus" } },
+    { "id": 6, "title": "Realtime Kafka consumer", "type": "stat", "gridPos": { "x": 18, "y": 8, "w": 6, "h": 8 }, "targets": [{ "expr": "soc_kafka_consumer_connected", "refId": "A" }], "datasource": { "type": "prometheus", "uid": "soc-prometheus" } }
+  ]
+}
